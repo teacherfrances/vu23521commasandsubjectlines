@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="en-AU">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Comma Rules &amp; Clear Subject Lines</title>
+<style>
+:root{
+  --navy:#0b2e4f; --navy2:#123f69; --teal:#0f7d7d; --teal-d:#0b5f5f; --teal-t:#e2f1f1;
+  --amber:#c97a1a; --amber-d:#8a5210; --amber-t:#fbeeda; --cream:#f6f2ea; --paper:#ffffff;
+  --ink:#1c2b36; --grey:#5a6772; --line:#d8cfc0;
+  --green:#2d7a4c; --green-t:#e4f3ea; --red:#b3352c; --red-t:#fbe8e6;
+  --disp:"Segoe UI Black","Arial Black","Segoe UI",Carlito,Calibri,system-ui,sans-serif;
+  --body:Calibri,Carlito,"Segoe UI",Candara,"Helvetica Neue",Arial,sans-serif;
+  --num:Consolas,"Lucida Console","DejaVu Sans Mono","Courier New",monospace;
+  --fs:19px; --bar:60px; --nav:74px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;height:100%}
+html{font-size:var(--fs)}
+body{
+  font-family:var(--body); font-size:1rem; color:var(--ink);
+  background:var(--cream); overflow:hidden;
+  -webkit-text-size-adjust:100%;
+}
+html.big{--fs:24px}
+#app{display:flex;flex-direction:column;height:100dvh;height:100vh}
+@supports (height:100dvh){#app{height:100dvh}}
+
+/* ---------- top bar ---------- */
+#top{
+  flex:0 0 auto;min-height:var(--bar);background:var(--navy);color:#fff;
+  display:flex;align-items:center;gap:8px;padding:8px 12px;flex-wrap:wrap;
+  padding-top:calc(8px + env(safe-area-inset-top));
+}
+#top .brand{font-family:var(--disp);font-weight:900;font-size:.95rem;letter-spacing:.4px;margin-right:auto;
+  display:flex;align-items:center;gap:8px;min-width:0}
+#top .brand span.mode{color:#f3c98a;font-family:var(--body);font-weight:700;font-size:.85rem;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tbtn{
+  min-height:44px;min-width:44px;padding:0 12px;border-radius:10px;border:2px solid rgba(255,255,255,.35);
+  background:rgba(255,255,255,.08);color:#fff;font-family:var(--body);font-weight:700;font-size:.82rem;
+  cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+}
+.tbtn:hover{background:rgba(255,255,255,.2)}
+.tbtn:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid #f3c98a;outline-offset:2px}
+.pill{
+  font-family:var(--num);font-weight:700;font-size:.82rem;background:#f3c98a;color:var(--navy);
+  border-radius:999px;padding:7px 12px;min-height:36px;display:inline-flex;align-items:center;gap:6px;
+}
+
+/* ---------- main ---------- */
+#main{flex:1 1 auto;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:18px 14px 24px}
+.wrap{max-width:1080px;margin:0 auto}
+
+/* ---------- nav bar ---------- */
+#nav{
+  flex:0 0 auto;min-height:var(--nav);background:var(--paper);border-top:3px solid var(--line);
+  display:flex;align-items:center;gap:10px;padding:10px 14px;
+  padding-bottom:calc(10px + env(safe-area-inset-bottom));
+}
+#nav .tip{flex:1 1 auto;font-size:.85rem;color:var(--grey);line-height:1.35;min-width:0}
+.nbtn{
+  min-height:50px;padding:0 20px;border-radius:12px;border:3px solid var(--navy);background:var(--paper);
+  color:var(--navy);font-family:var(--body);font-weight:700;font-size:.95rem;cursor:pointer;
+}
+.nbtn.go{background:var(--navy);color:#fff}
+.nbtn:disabled{opacity:.35;cursor:not-allowed}
+
+/* ---------- type ---------- */
+h1{font-family:var(--disp);font-weight:900;font-size:clamp(1.6rem,4.4vw,2.5rem);color:var(--navy);margin:.1em 0 .25em;line-height:1.1}
+h2{font-family:var(--disp);font-weight:900;font-size:clamp(1.15rem,3vw,1.6rem);color:var(--navy);margin:0 0 .4em;line-height:1.15}
+h3{font-family:var(--body);font-weight:700;font-size:1.02rem;color:var(--navy);margin:0 0 .35em}
+.eyebrow{font-family:var(--body);font-weight:700;letter-spacing:2px;text-transform:uppercase;
+  color:var(--amber);font-size:.72rem;margin-bottom:6px}
+.sub{color:var(--grey);font-size:.95rem;margin:0 0 18px;line-height:1.45}
+p{line-height:1.5;margin:0 0 .7em}
+
+/* ---------- COLOUR CODING ---------- */
+.w-join{
+  color:var(--teal-d);background:#d3ebeb;border-bottom:4px solid var(--teal);
+  padding:1px 5px;border-radius:6px;font-weight:700;white-space:nowrap;
+}
+.w-prep{
+  color:var(--amber-d);background:#fadfba;border-bottom:4px solid var(--amber);
+  padding:1px 5px;border-radius:6px;font-weight:700;white-space:nowrap;
+}
+.w-comma{
+  color:var(--red);background:var(--red-t);border-radius:5px;padding:0 4px;
+  font-weight:900;font-size:1.25em;line-height:1;
+}
+.w-verb{
+  color:#4a2d78;background:#e6dbf7;border-bottom:4px solid #6b46b0;
+  padding:1px 5px;border-radius:6px;font-weight:700;white-space:nowrap;
+}
+.w-noun{
+  color:#0f4a76;background:#d6e7f6;border-bottom:4px solid #1c6fae;
+  padding:1px 5px;border-radius:6px;font-weight:700;white-space:nowrap;
+}
+.board{display:grid;grid-template-columns:1fr 54px 1fr;gap:10px;align-items:stretch}
+.board .side{border:3px solid var(--line);border-radius:14px;overflow:hidden;background:var(--paper)}
+.board .side .hd{padding:9px 12px;color:#fff;font-weight:700;font-size:.95rem;line-height:1.3}
+.board .side .hd .kind{display:block;font-family:var(--num);font-size:.7rem;letter-spacing:1.2px;
+  text-transform:uppercase;color:#f3c98a;font-weight:700;margin-top:2px}
+.board .side.v .hd{background:#4a2d78}
+.board .side.n .hd{background:#0f4a76}
+.board .side .bd{padding:12px 14px}
+.board .side .bd p{font-size:1.05rem;line-height:1.75;margin:0 0 .5em}
+.board .side .bd p:last-child{margin-bottom:0}
+.board .mid{display:flex;flex-direction:column;align-items:center;justify-content:center;
+  color:var(--teal);font-size:1.6rem;font-weight:900;line-height:1}
+@media (max-width:640px){
+  .board{grid-template-columns:1fr;}
+  .board .mid{transform:rotate(90deg);padding:4px 0}
+}
+.gap{
+  display:inline-block;min-width:52px;text-align:center;color:var(--grey);
+  background:#e9eef3;border:3px dashed #9fb0bf;border-radius:8px;padding:0 8px;font-weight:700;
+}
+.legend{display:flex;flex-wrap:wrap;gap:10px;background:var(--paper);border:3px solid var(--line);
+  border-radius:14px;padding:12px 14px;margin:0 0 16px;align-items:center}
+.legend .lb{font-size:.86rem;color:var(--grey);font-weight:700;margin-right:2px}
+.legend .li{font-size:.9rem;display:inline-flex;align-items:center;gap:7px}
+
+/* ---------- menu cards ---------- */
+.mgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(258px,1fr));gap:14px}
+.mcard{
+  background:var(--paper);border:3px solid var(--line);border-radius:16px;padding:16px;text-align:left;
+  cursor:pointer;font-family:var(--body);font-size:1rem;color:var(--ink);display:flex;flex-direction:column;gap:6px;
+  min-height:170px;transition:transform .12s ease,border-color .12s ease;
+}
+.mcard:hover{border-color:var(--teal);transform:translateY(-3px)}
+.mcard .step{font-family:var(--num);font-weight:700;font-size:.72rem;letter-spacing:1.5px;color:var(--amber);text-transform:uppercase}
+.mcard .ttl{font-family:var(--disp);font-weight:900;font-size:1.12rem;color:var(--navy);line-height:1.15}
+.mcard .desc{font-size:.9rem;color:var(--grey);line-height:1.4;flex:1 1 auto}
+.mcard .mins{font-family:var(--num);font-size:.78rem;color:var(--teal);font-weight:700}
+.mcard.done{border-color:var(--green);background:var(--green-t)}
+.mcard .em{font-size:1.7rem;line-height:1}
+.who{display:inline-block;font-family:var(--num);font-weight:700;font-size:.68rem;letter-spacing:1.1px;
+  text-transform:uppercase;padding:4px 9px;border-radius:999px;color:#fff;align-self:flex-start}
+.who.class{background:var(--teal)} .who.solo{background:var(--amber)} .who.read{background:var(--navy)}
+
+/* ---------- cards ---------- */
+.card{background:var(--paper);border:3px solid var(--line);border-radius:16px;padding:18px;margin:0 0 16px}
+.card.teal{border-color:var(--teal);background:var(--teal-t)}
+.card.amber{border-color:var(--amber);background:var(--amber-t)}
+.card.navy{border-color:var(--navy);background:#eef3f8}
+.card.green{border-color:var(--green);background:var(--green-t)}
+.card.red{border-color:var(--red);background:var(--red-t)}
+.tag{display:inline-block;font-family:var(--num);font-weight:700;font-size:.72rem;letter-spacing:1.2px;
+  text-transform:uppercase;padding:5px 10px;border-radius:999px;background:var(--navy);color:#fff;margin-bottom:8px}
+.tag.a{background:var(--teal)} .tag.b{background:var(--amber)}
+.rulebox{background:var(--paper);border:3px solid var(--navy);border-radius:14px;padding:14px;margin:12px 0 0}
+.rulebox .ex{font-size:1.12rem;line-height:1.7;margin:0 0 .35em}
+.steps{margin:.2em 0 .6em;padding-left:1.2em}
+.steps li{margin:0 0 .35em;line-height:1.45}
+
+/* ---------- cue cards (joining words) ---------- */
+.cues{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.cue{
+  background:var(--paper);border:3px dashed var(--teal);border-radius:14px;padding:14px;
+  display:flex;flex-direction:column;gap:8px;min-height:170px;
+}
+.cue.p{border-color:var(--amber)}
+.cue .icn{font-size:1.9rem;line-height:1}
+.cue .word{font-family:var(--disp);font-weight:900;font-size:1.15rem;line-height:1.15}
+.cue .job{font-size:.82rem;color:var(--teal-d);font-weight:700;text-transform:uppercase;letter-spacing:.5px}
+.cue.p .job{color:var(--amber-d)}
+.cue .say{font-size:.95rem;color:var(--ink);line-height:1.5}
+
+/* ---------- split panels: in the email / in the subject line ---------- */
+.split{background:var(--paper);border:3px solid var(--line);border-radius:14px;overflow:hidden;margin:0 0 10px}
+.split .hd{display:block;padding:9px 12px;color:#fff;font-weight:700;font-size:1rem;line-height:1.3}
+.split .hd .kind{display:block;font-family:var(--num);font-size:.7rem;letter-spacing:1.2px;
+  text-transform:uppercase;color:#f3c98a;font-weight:700;margin-top:2px}
+.split.mail .hd{background:var(--navy)}
+.split.subj .hd{background:var(--teal-d)}
+.split .bd{padding:12px 14px}
+.split ul{margin:0;padding-left:1.15em}
+.split li{margin:0 0 .45em;line-height:1.5}
+.split li:last-child{margin-bottom:0}
+.split .pat{font-weight:700;color:var(--navy);margin:0 0 .5em;line-height:1.5}
+.thenrow{display:flex;align-items:center;gap:10px;margin:0 0 10px;color:var(--grey);
+  font-size:.9rem;font-weight:700;justify-content:center}
+.thenrow .ar{font-size:1.3rem;line-height:1;color:var(--teal)}
+
+/* ---------- two columns ---------- */
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
+.rc{background:var(--paper);border:3px solid var(--line);border-radius:16px;padding:16px}
+.rc.a{border-color:var(--teal);background:var(--teal-t)} .rc.b{border-color:var(--amber);background:var(--amber-t)}
+.rc ul{margin:.4em 0 0;padding-left:1.15em} .rc li{margin:0 0 .45em;line-height:1.5}
+
+/* ---------- buttons ---------- */
+.btn{
+  min-height:52px;padding:12px 18px;border-radius:12px;border:3px solid var(--navy);background:var(--paper);
+  color:var(--navy);font-family:var(--body);font-weight:700;font-size:1rem;cursor:pointer;text-align:left;
+}
+.btn:hover{background:#eef3f8}
+.btn.solid{background:var(--navy);color:#fff}
+.btn.tealb{background:var(--teal);border-color:var(--teal);color:#fff}
+.btn.amberb{background:var(--amber);border-color:var(--amber);color:#fff}
+.btn.ghost{border-color:var(--line);color:var(--grey);font-weight:600}
+.btn.right{text-align:center}
+.btn:disabled{opacity:.55;cursor:not-allowed}
+.btn.ok{background:var(--green-t);border-color:var(--green);color:#17552f}
+.btn.no{background:var(--red-t);border-color:var(--red);color:#7d1f18}
+.btn.big{min-height:64px;font-size:1.12rem;text-align:center;flex:1 1 190px}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.opts{display:flex;flex-direction:column;gap:10px}
+.opts .btn{width:100%}
+
+/* ---------- class practice ---------- */
+.stage{background:var(--paper);border:4px solid var(--navy);border-radius:18px;padding:22px 18px;margin:0 0 14px}
+.stage .big{font-size:clamp(1.25rem,3.4vw,1.9rem);line-height:1.75;color:var(--ink);font-weight:600;margin:0}
+.stage .ansline{font-size:clamp(1.15rem,3vw,1.65rem);line-height:1.75;margin:0}
+.count{font-family:var(--num);font-weight:700;color:var(--teal);font-size:.9rem;margin:0 0 8px}
+.why{background:var(--teal-t);border:3px solid var(--teal);border-radius:12px;padding:12px 14px;
+  font-size:1rem;line-height:1.5;margin:12px 0 0}
+.why.bad{background:var(--red-t);border-color:var(--red)}
+.model{background:var(--green-t);border:3px solid var(--green);border-radius:12px;padding:12px 14px;margin:12px 0 0}
+.model .m{font-size:1.15rem;font-weight:700;color:#17552f;line-height:1.7;margin:0 0 .3em}
+
+/* ---------- quiz item ---------- */
+.qcard{background:var(--paper);border:3px solid var(--line);border-radius:16px;padding:16px;margin:0 0 14px}
+.qcard.right{border-color:var(--green);background:var(--green-t)}
+.qcard.wrong{border-color:var(--red);background:var(--red-t)}
+.qsent{font-size:1.12rem;font-weight:600;color:var(--ink);margin:0 0 12px;line-height:1.7}
+.qnum{font-family:var(--num);font-weight:700;color:var(--navy)}
+.qfeed{font-size:.95rem;line-height:1.55;margin-top:10px;padding-top:10px;border-top:2px dashed var(--line)}
+.qfeed b{color:var(--navy)}
+
+/* ---------- table / checklist ---------- */
+table{width:100%;border-collapse:collapse;font-size:.94rem}
+th,td{border:2px solid var(--line);padding:9px 10px;text-align:left;vertical-align:middle}
+th{background:var(--navy);color:#fff;font-weight:700}
+tbody tr:nth-child(even){background:#f3f6f9}
+.tick{min-height:44px;min-width:44px;border-radius:10px;border:3px solid var(--line);background:var(--paper);
+  cursor:pointer;font-size:1.1rem;font-weight:700;color:var(--grey);font-family:var(--body)}
+.tick[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.tick.mid[aria-pressed="true"]{background:var(--amber);border-color:var(--amber)}
+.tick.no[aria-pressed="true"]{background:var(--red);border-color:var(--red)}
+input[type=text]{
+  min-height:50px;border:3px solid var(--line);border-radius:12px;padding:8px 12px;font-family:var(--body);
+  font-size:1rem;background:var(--paper);color:var(--ink);max-width:100%;width:100%
+}
+input[type=text]:focus{border-color:var(--teal)}
+
+/* ---------- misc ---------- */
+.note{font-size:.88rem;color:var(--grey);line-height:1.45}
+.kv{font-family:var(--num);font-weight:700;color:var(--navy)}
+.hr{height:3px;background:var(--line);border-radius:2px;margin:18px 0}
+.center{text-align:center}
+.flash{animation:fl .4s ease}
+@keyframes fl{0%{transform:scale(1)}45%{transform:scale(1.06)}100%{transform:scale(1)}}
+.pop{animation:pp .35s ease}
+@keyframes pp{0%{transform:scale(.85);opacity:0}100%{transform:scale(1);opacity:1}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.001ms !important;animation-iteration-count:1 !important;
+    transition-duration:.001ms !important;scroll-behavior:auto !important}
+  .mcard:hover{transform:none}
+}
+canvas#conf{position:fixed;inset:0;pointer-events:none;z-index:60;display:none}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="top">
+    <div class="brand">✍️ Comma &amp; Subject Lines <span class="mode" id="modename"></span></div>
+    <div class="pill" id="counter">0 pts</div>
+    <button class="tbtn" id="menubtn" type="button">Menu</button>
+    <button class="tbtn" id="bigbtn" type="button">Bigger text</button>
+    <button class="tbtn" id="fsbtn" type="button">Full screen</button>
+  </div>
+  <div id="main"><div class="wrap" id="view"></div></div>
+  <div id="nav">
+    <div class="tip" id="tip"></div>
+    <button class="nbtn" id="prev" type="button">Back</button>
+    <button class="nbtn go" id="next" type="button">Next</button>
+  </div>
+</div>
+<canvas id="conf"></canvas>
+<script>
+"use strict";
+
+/* ============================================================
+   1. HELPERS: colour coding and shuffling
+   ============================================================ */
+/* Markers used in every sentence string:
+   {j:word}  joining word  -> teal
+   {p:word}  preposition   -> orange
+   {_}       the gap       -> dashed box
+   {,}       the comma     -> red                                 */
+function fill(s){
+  var CLS={j:"w-join",p:"w-prep",v:"w-verb",n:"w-noun"};
+  return String(s).replace(/\{([jpvn]):([^}]*)\}|\{_\}|\{,\}/g,function(m,kind,word){
+    if(m==="{_}")return '<span class="gap">?</span>';
+    if(m==="{,}")return '<span class="w-comma">,</span>';
+    return '<span class="'+CLS[kind]+'">'+word+'</span>';
+  });
+}
+function shuffle(a){
+  var i,j,t;
+  for(i=a.length-1;i>0;i--){ j=Math.floor(Math.random()*(i+1)); t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+function seqOf(n){ var a=[],i; for(i=0;i<n;i++)a.push(i); return shuffle(a); }
+/* Show only the colours that appear on this screen.
+   o.j = joining words, o.p = prepositions, o.c = the comma. */
+function legend(o){
+  o=o||{};
+  var h='<div class="legend"><span class="lb">Colours:</span>';
+  if(o.j)h+='<span class="li"><span class="w-join">joining word</span></span>';
+  if(o.p)h+='<span class="li"><span class="w-prep">preposition</span></span>';
+  if(o.v)h+='<span class="li"><span class="w-verb">verb</span></span>';
+  if(o.n)h+='<span class="li"><span class="w-noun">noun</span></span>';
+  if(o.c)h+='<span class="li"><span class="w-comma">,</span> comma</span>';
+  h+='</div>';
+  return h;
+}
+
+/* ============================================================
+   2. DATA: menu
+   ============================================================ */
+var MODES=[
+ {id:"words",       step:"Step 1", emo:"🧩", who:"read",  whot:"Read together",
+   ttl:"Meet the joining words", mins:"about 5 minutes",
+   desc:"Because, but, so, if, although. What job does each word do?"},
+ {id:"rule",        step:"Step 2", emo:"✍️", who:"read",  whot:"Read together",
+   ttl:"The comma rules", mins:"about 8 minutes",
+   desc:"Three short rules. One question tells you the answer every time."},
+ {id:"classcomma",  step:"Step 3", emo:"🙋", who:"class", whot:"Whole class",
+   ttl:"Class practice: comma or no comma", mins:"about 10 minutes",
+   desc:"16 sentences on the screen. The class says the answer together."},
+ {id:"practice1",   step:"Step 4", emo:"❓", who:"solo",  whot:"Your turn",
+   ttl:"Your turn: comma or no comma", mins:"about 8 minutes",
+   desc:"12 sentences. Tap your own answer and get the score."},
+ {id:"preps",       step:"Step 5", emo:"🔑", who:"read",  whot:"Read together",
+   ttl:"About, for and to", mins:"about 6 minutes",
+   desc:"The small word after the verb. Get it right in every email."},
+ {id:"classprep",   step:"Step 6", emo:"🙋", who:"class", whot:"Whole class",
+   ttl:"Class practice: about, for or to", mins:"about 10 minutes",
+   desc:"16 sentences with a gap. The class calls out the small word."},
+ {id:"verbnoun",    step:"Step 7", emo:"🔁", who:"read",  whot:"Read together",
+   ttl:"Verb or noun?", mins:"about 8 minutes",
+   desc:"Enquire or enquiry? The email takes the verb. The label takes the noun."},
+ {id:"classvn",     step:"Step 8", emo:"🙋", who:"class", whot:"Whole class",
+   ttl:"Class practice: verb or noun?", mins:"about 10 minutes",
+   desc:"14 gaps. The class picks the verb or the noun."},
+ {id:"practice3",   step:"Step 9", emo:"✏️", who:"solo",  whot:"Your turn",
+   ttl:"Your turn: pick the correct line", mins:"about 8 minutes",
+   desc:"10 lines. Only one of the three is correct English."},
+ {id:"subject",     step:"Step 10", emo:"📧", who:"read",  whot:"Read together",
+   ttl:"Clear subject lines", mins:"about 6 minutes",
+   desc:"Three patterns for the line at the top of your email."},
+ {id:"classsubject",step:"Step 11", emo:"🙋", who:"class", whot:"Whole class",
+   ttl:"Class practice: say the subject line", mins:"about 10 minutes",
+   desc:"12 situations. The class makes the subject line out loud."},
+ {id:"practice2",   step:"Step 12", emo:"📝", who:"solo",  whot:"Your turn",
+   ttl:"Your turn: choose the subject line", mins:"about 8 minutes",
+   desc:"8 situations. Tap the clearest subject line."},
+ {id:"check",       step:"Step 13", emo:"📋", who:"solo", whot:"Your turn",
+   ttl:"Final check", mins:"about 5 minutes",
+   desc:"Tick what you can do now. Write two lines of your own."}
+];
+
+/* ============================================================
+   3. DATA: joining words and prepositions
+   ============================================================ */
+var CUES=[
+ {icn:"➡️", word:"{j:so}",       job:"a result",    say:"The bus was full{,} {j:so} I waited."},
+ {icn:"⚖️", word:"{j:but}",      job:"a difference",say:"I sent the form{,} {j:but} nobody replied."},
+ {icn:"🧩", word:"{j:because}",  job:"a reason",    say:"I was late {j:because} the train stopped."},
+ {icn:"❓", word:"{j:if}",       job:"a condition", say:"{j:If} you are sick{,} ring the office."},
+ {icn:"🔄", word:"{j:although}", job:"a surprise",  say:"{j:Although} it was late{,} she rang me."}
+];
+
+var PREPS=[
+ {icn:"💬", word:"{p:about}", job:"the topic",
+  say:"I am writing to enquire {p:about} the course.",
+  more:["ask {p:about} the price","a question {p:about} my bill","tell me {p:about} the class"]},
+ {icn:"🎁", word:"{p:for}",   job:"the thing you want",
+  say:"I would like to apply {p:for} the job.",
+  more:["ask {p:for} a receipt","pay {p:for} the ticket","wait {p:for} a reply"]},
+ {icn:"📮", word:"{p:to}",    job:"the person or the place",
+  say:"Please send the form {p:to} the office.",
+  more:["reply {p:to} this email","speak {p:to} the manager","write {p:to} my teacher"]}
+];
+
+/* ============================================================
+   4. DATA: whole-class comma practice (16 sentences)
+   ============================================================ */
+var CLASS_COMMA=[
+ {q:"{j:If} you feel sick{_} ring the office.",
+  a:"comma", full:"{j:If} you feel sick{,} ring the office.",
+  why:"<b>If</b> is the first word. So we need a comma in the middle."},
+ {q:"Ring the office {j:if} you feel sick.",
+  a:"no", full:"Ring the office {j:if} you feel sick.",
+  why:"<b>If</b> is in the middle. So we use no comma."},
+ {q:"I finished the form{_} {j:but} I forgot to sign it.",
+  a:"comma", full:"I finished the form{,} {j:but} I forgot to sign it.",
+  why:"<b>But</b> always takes a comma before it."},
+ {q:"I was late {j:because} my train stopped.",
+  a:"no", full:"I was late {j:because} my train stopped.",
+  why:"<b>Because</b> is in the middle. So we use no comma."},
+ {q:"{j:Although} the shop was open{_} the office was closed.",
+  a:"comma", full:"{j:Although} the shop was open{,} the office was closed.",
+  why:"<b>Although</b> is the first word. So we need a comma in the middle."},
+ {q:"The rent was due{_} {j:so} I paid it today.",
+  a:"comma", full:"The rent was due{,} {j:so} I paid it today.",
+  why:"<b>So</b> always takes a comma before it."},
+ {q:"She sent the email {j:although} it was very late.",
+  a:"no", full:"She sent the email {j:although} it was very late.",
+  why:"<b>Although</b> is in the middle. So we use no comma."},
+ {q:"{j:Because} my phone was flat{_} I missed your call.",
+  a:"comma", full:"{j:Because} my phone was flat{,} I missed your call.",
+  why:"<b>Because</b> is the first word. So we need a comma in the middle."},
+ {q:"We can meet on Friday {j:if} you are free.",
+  a:"no", full:"We can meet on Friday {j:if} you are free.",
+  why:"<b>If</b> is in the middle. So we use no comma."},
+ {q:"I sent the form{_} {j:but} I did not get a reply.",
+  a:"comma", full:"I sent the form{,} {j:but} I did not get a reply.",
+  why:"<b>But</b> always takes a comma before it."},
+ {q:"{j:If} the parcel does not come{_} ring the shop.",
+  a:"comma", full:"{j:If} the parcel does not come{,} ring the shop.",
+  why:"<b>If</b> is the first word. So we need a comma in the middle."},
+ {q:"He took the job {j:because} the pay was better.",
+  a:"no", full:"He took the job {j:because} the pay was better.",
+  why:"<b>Because</b> is in the middle. So we use no comma."},
+ {q:"The road was closed{_} {j:so} the bus was late.",
+  a:"comma", full:"The road was closed{,} {j:so} the bus was late.",
+  why:"<b>So</b> always takes a comma before it."},
+ {q:"I paid the bill {j:although} the date was wrong.",
+  a:"no", full:"I paid the bill {j:although} the date was wrong.",
+  why:"<b>Although</b> is in the middle. So we use no comma."},
+ {q:"{j:Although} I was tired{_} I came to class.",
+  a:"comma", full:"{j:Although} I was tired{,} I came to class.",
+  why:"<b>Although</b> is the first word. So we need a comma in the middle."},
+ {q:"My car broke down{_} {j:so} I caught the train.",
+  a:"comma", full:"My car broke down{,} {j:so} I caught the train.",
+  why:"<b>So</b> always takes a comma before it."}
+];
+
+/* ============================================================
+   5. DATA: graded comma practice (12 sentences)
+   ============================================================ */
+var QUIZ1=[
+ {q:"{j:Because} the lift was broken{_} we used the stairs.", a:"comma",
+  full:"{j:Because} the lift was broken{,} we used the stairs.",
+  why:"Because is the first word. Put a comma in the middle."},
+ {q:"We used the stairs {j:because} the lift was broken.", a:"no",
+  full:"We used the stairs {j:because} the lift was broken.",
+  why:"Because is in the middle. Use no comma."},
+ {q:"I sent a text{_} {j:but} the number was wrong.", a:"comma",
+  full:"I sent a text{,} {j:but} the number was wrong.",
+  why:"But always takes a comma before it."},
+ {q:"{j:If} you cannot come{_} please tell your teacher.", a:"comma",
+  full:"{j:If} you cannot come{,} please tell your teacher.",
+  why:"If is the first word. Put a comma in the middle."},
+ {q:"Please tell your teacher {j:if} you cannot come.", a:"no",
+  full:"Please tell your teacher {j:if} you cannot come.",
+  why:"If is in the middle. Use no comma."},
+ {q:"The class was full{_} {j:so} I put my name on the list.", a:"comma",
+  full:"The class was full{,} {j:so} I put my name on the list.",
+  why:"So always takes a comma before it."},
+ {q:"She kept working {j:although} the shop was quiet.", a:"no",
+  full:"She kept working {j:although} the shop was quiet.",
+  why:"Although is in the middle. Use no comma."},
+ {q:"{j:Although} the price was high{_} I bought it.", a:"comma",
+  full:"{j:Although} the price was high{,} I bought it.",
+  why:"Although is the first word. Put a comma in the middle."},
+ {q:"I changed my shift {j:because} my child was sick.", a:"no",
+  full:"I changed my shift {j:because} my child was sick.",
+  why:"Because is in the middle. Use no comma."},
+ {q:"The office was closed{_} {j:but} the website was open.", a:"comma",
+  full:"The office was closed{,} {j:but} the website was open.",
+  why:"But always takes a comma before it."},
+ {q:"{j:If} the bill is wrong{_} ring the company.", a:"comma",
+  full:"{j:If} the bill is wrong{,} ring the company.",
+  why:"If is the first word. Put a comma in the middle."},
+ {q:"Ring the company {j:if} the bill is wrong.", a:"no",
+  full:"Ring the company {j:if} the bill is wrong.",
+  why:"If is in the middle. Use no comma."}
+];
+
+/* ============================================================
+   6. DATA: whole-class preposition practice (16 gaps)
+   ============================================================ */
+var CLASS_PREP=[
+ {q:"I am writing to enquire {_} the English course.", a:"about",
+  why:"Enquire + <b>about</b> + the topic."},
+ {q:"I would like to apply {_} the job.", a:"for",
+  why:"Apply + <b>for</b> + the thing you want."},
+ {q:"Please reply {_} this email by Friday.", a:"to",
+  why:"Reply + <b>to</b> + the message or the person."},
+ {q:"I am writing to ask {_} a receipt.", a:"for",
+  why:"Ask + <b>for</b> + the thing you want."},
+ {q:"Can you tell me {_} the start date?", a:"about",
+  why:"Tell me + <b>about</b> + the topic."},
+ {q:"I would like to request {_} an extension.", a:"none",
+  why:"Request needs no small word here. Say: request an extension."},
+ {q:"I want to speak {_} the manager.", a:"to",
+  why:"Speak + <b>to</b> + the person."},
+ {q:"I am writing to complain {_} the noise.", a:"about",
+  why:"Complain + <b>about</b> + the topic."},
+ {q:"She paid {_} the ticket online.", a:"for",
+  why:"Pay + <b>for</b> + the thing."},
+ {q:"I need to book {_} an appointment.", a:"none",
+  why:"Book needs no small word here. Say: book an appointment."},
+ {q:"I have a question {_} my invoice.", a:"about",
+  why:"A question + <b>about</b> + the topic."},
+ {q:"Please send the form {_} the office.", a:"to",
+  why:"Send + <b>to</b> + the place or the person."},
+ {q:"Thank you {_} your help.", a:"for",
+  why:"Thank you + <b>for</b> + the thing."},
+ {q:"I am waiting {_} a reply.", a:"for",
+  why:"Wait + <b>for</b> + the thing."},
+ {q:"I am writing {_} enquire about a room.", a:"to",
+  why:"To + a verb shows why you are writing."},
+ {q:"He rang the school {_} the excursion.", a:"about",
+  why:"Ring someone + <b>about</b> + the topic."}
+];
+
+/* ============================================================
+   6b. DATA: verb and noun forms (from the whiteboard)
+   ============================================================ */
+var VN_TABLE=[
+ {v:"enquire", n:"enquiry",
+  mail:"I am writing to {v:enquire} {p:about} the fees.", subj:"Fee {n:enquiry}"},
+ {v:"apply", n:"application",
+  mail:"I want to {v:apply} {p:for} the job.", subj:"Job {n:application}"},
+ {v:"book", n:"booking",
+  mail:"I would like to {v:book} a room.", subj:"Room {n:booking} enquiry"},
+ {v:"pay", n:"payment",
+  mail:"I {v:paid} {p:for} the course last week.", subj:"{n:Payment} enquiry"},
+ {v:"complain", n:"complaint",
+  mail:"I am writing to {v:complain} {p:about} the noise.", subj:"Noise {n:complaint}"},
+ {v:"cancel", n:"cancellation",
+  mail:"I need to {v:cancel} my class.", subj:"Class {n:cancellation}"},
+ {v:"deliver", n:"delivery",
+  mail:"They did not {v:deliver} my parcel.", subj:"{n:Delivery} enquiry"},
+ {v:"request", n:"request",
+  mail:"I would like to {v:request} an extension.", subj:"{n:Request} for extension"}
+];
+
+var CLASS_VN=[
+ {ctx:"You are writing the first line of your email.",
+  q:"I am writing to {_} {p:about} the English course.",
+  v:"enquire", n:"enquiry", a:"verb",
+  why:"After <b>to</b> we use the verb."},
+ {ctx:"You want to ask about the course.",
+  q:"Subject line: Course {_}",
+  v:"enquire", n:"enquiry", a:"noun",
+  why:"A subject line is a label. A label uses the noun."},
+ {ctx:"You want the job in the advertisement.",
+  q:"Subject line: Job {_}",
+  v:"apply", n:"application", a:"noun",
+  why:"A subject line is a label. A label uses the noun."},
+ {ctx:"You are writing the email.",
+  q:"I want to {_} {p:for} the job.",
+  v:"apply", n:"application", a:"verb",
+  why:"After <b>to</b> we use the verb."},
+ {ctx:"You need a room on Friday.",
+  q:"I need to {_} a room {p:for} Friday.",
+  v:"book", n:"booking", a:"verb",
+  why:"After <b>to</b> we use the verb."},
+ {ctx:"You want to ask about the room.",
+  q:"Subject line: Room {_} enquiry",
+  v:"book", n:"booking", a:"noun",
+  why:"A subject line is a label. A label uses the noun."},
+ {ctx:"Your neighbour is very loud at night.",
+  q:"Subject line: Noise {_}",
+  v:"complain", n:"complaint", a:"noun",
+  why:"A subject line is a label. A label uses the noun."},
+ {ctx:"You are writing the email.",
+  q:"I am writing to {_} {p:about} the noise.",
+  v:"complain", n:"complaint", a:"verb",
+  why:"After <b>to</b> we use the verb."},
+ {ctx:"You are asking your friend a question.",
+  q:"Did you {_} {p:for} the ticket?",
+  v:"pay", n:"payment", a:"verb",
+  why:"After <b>did you</b> we use the verb."},
+ {ctx:"You want to ask about money you still owe.",
+  q:"Subject line: {_} enquiry",
+  v:"pay", n:"payment", a:"noun",
+  why:"A subject line is a label. A label uses the noun."},
+ {ctx:"Your class on Monday will not happen.",
+  q:"Subject line: Class {_}",
+  v:"cancel", n:"cancellation", a:"noun",
+  why:"A subject line is a label. A label uses the noun."},
+ {ctx:"You are writing the email.",
+  q:"I need to {_} my class on Monday.",
+  v:"cancel", n:"cancellation", a:"verb",
+  why:"After <b>to</b> we use the verb."},
+ {ctx:"Your parcel did not come.",
+  q:"They did not {_} my parcel.",
+  v:"deliver", n:"delivery", a:"verb",
+  why:"After <b>did not</b> we use the verb."},
+ {ctx:"You want to ask about your parcel.",
+  q:"Subject line: {_} enquiry",
+  v:"deliver", n:"delivery", a:"noun",
+  why:"A subject line is a label. A label uses the noun."}
+];
+
+var QUIZ3=[
+ {sit:"The first line of an email about a course.",
+  opts:[
+   {t:"I am writing to enquire about the course.", ok:true,
+    why:"After to we use the verb {v:enquire}. Then {p:about} + the topic."},
+   {t:"I am writing to enquiry about the course.", ok:false,
+    why:"{n:Enquiry} is the noun. After to we need the verb {v:enquire}."},
+   {t:"I am writing to enquire the course.", ok:false,
+    why:"{v:Enquire} needs {p:about} before the topic."}
+  ]},
+ {sit:"A subject line for that same email.",
+  opts:[
+   {t:"Course enquiry", ok:true, why:"A label uses the noun {n:enquiry}."},
+   {t:"Course enquire", ok:false, why:"{v:Enquire} is the verb. A label needs the noun {n:enquiry}."},
+   {t:"Enquire course", ok:false, why:"Put the topic first. Then the noun {n:enquiry}."}
+  ]},
+ {sit:"You want more time for your work.",
+  opts:[
+   {t:"I would like to request an extension.", ok:true,
+    why:"The verb {v:request} takes no small word."},
+   {t:"I would like to request for an extension.", ok:false,
+    why:"{p:For} belongs to the noun {n:request}, not the verb."},
+   {t:"I would like to request to an extension.", ok:false,
+    why:"{p:To} + a verb shows an action. An extension is a thing."}
+  ]},
+ {sit:"A subject line for a job in the advertisement.",
+  opts:[
+   {t:"Job application", ok:true, why:"A label uses the noun {n:application}."},
+   {t:"Job apply", ok:false, why:"{v:Apply} is the verb. A label needs the noun {n:application}."},
+   {t:"Apply for job", ok:false, why:"This is an instruction, not a label."}
+  ]},
+ {sit:"You are writing about a loud neighbour.",
+  opts:[
+   {t:"I am writing to complain about the noise.", ok:true,
+    why:"After to we use the verb {v:complain}."},
+   {t:"I am writing to complaint about the noise.", ok:false,
+    why:"{n:Complaint} is the noun. After to we need the verb {v:complain}."},
+   {t:"I am writing to complain the noise.", ok:false,
+    why:"{v:Complain} needs {p:about} before the topic."}
+  ]},
+ {sit:"You want to ask about hiring a room.",
+  opts:[
+   {t:"I am writing to enquire about booking a room.", ok:true,
+    why:"After {p:about} we use the verb + ing: booking."},
+   {t:"I am writing to enquire about book a room.", ok:false,
+    why:"After {p:about} we need booking, not book."},
+   {t:"I am writing to enquire about to book a room.", ok:false,
+    why:"Do not use {p:to} after {p:about}. Use the verb + ing."}
+  ]},
+ {sit:"A subject line to move your Saturday shift.",
+  opts:[
+   {t:"Request to change shift", ok:true,
+    why:"The noun {n:request} + {p:to} + a verb shows an action."},
+   {t:"Request for change shift", ok:false,
+    why:"{p:For} needs a thing. Change is a verb here, so use {p:to}."},
+   {t:"Request changing shift", ok:false,
+    why:"The noun {n:request} needs {p:for} or {p:to}."}
+  ]},
+ {sit:"You are writing about a ticket you bought.",
+  opts:[
+   {t:"I paid for the ticket last week.", ok:true,
+    why:"The verb {v:pay} takes {p:for} + the thing."},
+   {t:"I payment for the ticket last week.", ok:false,
+    why:"{n:Payment} is the noun. Here we need the verb {v:paid}."},
+   {t:"I paid the ticket for last week.", ok:false,
+    why:"Put {p:for} straight after the verb {v:paid}."}
+  ]},
+ {sit:"A subject line about a class that will not happen.",
+  opts:[
+   {t:"Class cancellation", ok:true, why:"A label uses the noun {n:cancellation}."},
+   {t:"Class cancel", ok:false, why:"{v:Cancel} is the verb. A label needs the noun {n:cancellation}."},
+   {t:"Cancel the class", ok:false, why:"This is an instruction, not a label."}
+  ]},
+ {sit:"You are writing about a parcel that did not come.",
+  opts:[
+   {t:"They did not deliver my parcel.", ok:true,
+    why:"After did not we use the verb {v:deliver}."},
+   {t:"They did not delivery my parcel.", ok:false,
+    why:"{n:Delivery} is the noun. Here we need the verb {v:deliver}."},
+   {t:"They did not deliver for my parcel.", ok:false,
+    why:"The verb {v:deliver} takes no small word here."}
+  ]}
+];
+
+/* ============================================================
+   7. DATA: subject line patterns and whole-class production
+   ============================================================ */
+var SUBJECT_ROWS=[
+ ["You want to ask about a course","Course enquiry"],
+ ["You want to ask about a bill","Invoice enquiry"],
+ ["You want more time for your work","Request for extension"],
+ ["You want to change a shift","Request to change shift"],
+ ["You want to ask about a job","Job vacancy enquiry"],
+ ["You want your money back","Request for refund"]
+];
+
+var CLASS_SUBJECT=[
+ {sit:"You want to ask about the start date of a course.",
+  models:["Course start date enquiry","Course enquiry"],
+  why:"Topic word first. Then the word enquiry."},
+ {sit:"You want to ask for one more week for your assignment.",
+  models:["Request for extension","Extension request"],
+  why:"Extension is a thing. So we use request for."},
+ {sit:"You want to ask about the price of the childcare course.",
+  models:["Course fee enquiry","Course price enquiry"],
+  why:"Say the topic. Then the word enquiry."},
+ {sit:"You want to change your shift on Saturday.",
+  models:["Request to change shift","Shift change request"],
+  why:"Change is an action. So we use request to + verb."},
+ {sit:"You want your money back for a class you did not do.",
+  models:["Request for refund","Refund request"],
+  why:"A refund is a thing. So we use request for."},
+ {sit:"You want to ask about a job in the ad.",
+  models:["Job vacancy enquiry","Job enquiry"],
+  why:"Say which job. Then the word enquiry."},
+ {sit:"You want to move your dentist appointment to Thursday.",
+  models:["Request to change appointment","Appointment change request"],
+  why:"Change is an action. So we use request to + verb."},
+ {sit:"You want to ask about a bill that looks wrong.",
+  models:["Invoice enquiry","Billing enquiry"],
+  why:"Say the topic. Then the word enquiry."},
+ {sit:"You want two days off work in October.",
+  models:["Request for leave","Leave request"],
+  why:"Leave is a thing. So we use request for."},
+ {sit:"You want to ask about parking at the campus.",
+  models:["Parking enquiry","Student parking enquiry"],
+  why:"Say the topic. Then the word enquiry."},
+ {sit:"You want to book a room for a class meeting.",
+  models:["Room booking enquiry","Request to book a room"],
+  why:"Both work. One asks about it. One asks for the action."},
+ {sit:"You want a copy of your certificate.",
+  models:["Request for certificate copy","Certificate copy request"],
+  why:"A copy is a thing. So we use request for."}
+];
+
+/* ============================================================
+   8. DATA: graded subject line practice (8 items)
+   ============================================================ */
+var QUIZ2=[
+ {sit:"You want to ask about your enrolment.",
+  opts:[
+    {t:"Enrolment enquiry", ok:true, why:"Short and clear. The topic word comes before enquiry."},
+    {t:"Can you please tell me about my enrolment", ok:false, why:"This is a full sentence. A subject line is a short label."},
+    {t:"Hi", ok:false, why:"This does not say what the email is about."},
+    {t:"Enrolment", ok:false, why:"Close. Add the word enquiry so the reader knows you have a question."}
+  ]},
+ {sit:"You need more time for your assignment.",
+  opts:[
+    {t:"Request for extension", ok:true, why:"An extension is a thing. So request for is correct."},
+    {t:"I need more time", ok:false, why:"This is a sentence, not a label."},
+    {t:"Extension", ok:false, why:"Too small on its own. Add request so the reader knows what you want."},
+    {t:"Please give me an extension request", ok:false, why:"Too long and written like a sentence."}
+  ]},
+ {sit:"You want to ask about a job in the ad.",
+  opts:[
+    {t:"Job vacancy enquiry", ok:true, why:"The topic comes first. Then the word enquiry."},
+    {t:"Enquiry", ok:false, why:"Too small. An enquiry about what?"},
+    {t:"I want to ask about a job", ok:false, why:"This is a sentence, not a label."},
+    {t:"Job enquiry about please", ok:false, why:"The word order is not correct English."}
+  ]},
+ {sit:"You want to change your appointment time.",
+  opts:[
+    {t:"Request to change appointment", ok:true, why:"Change is an action. So we use request to + verb."},
+    {t:"Reschedule", ok:false, why:"Too small on its own for a subject line."},
+    {t:"Can I change my appointment", ok:false, why:"This is a sentence, not a label."},
+    {t:"Appointment request to change", ok:false, why:"The word order is not correct English."}
+  ]},
+ {sit:"You want to ask about the price of a course.",
+  opts:[
+    {t:"Course fee enquiry", ok:true, why:"The topic is clear. Then the word enquiry."},
+    {t:"Price", ok:false, why:"Too small. The price of what?"},
+    {t:"How much does the course cost", ok:false, why:"This is a sentence, not a label."},
+    {t:"Enquiry about please price", ok:false, why:"The word order is not correct English."}
+  ]},
+ {sit:"You want two days off work next month.",
+  opts:[
+    {t:"Request for leave", ok:true, why:"Leave is a thing. So request for is correct."},
+    {t:"Days off", ok:false, why:"Too casual for a work email."},
+    {t:"I would like two days off", ok:false, why:"This is a sentence, not a label."},
+    {t:"Request for to take leave", ok:false, why:"Use request for + a thing, or request to + a verb. Not both."}
+  ]},
+ {sit:"You want your money back for a course you did not start.",
+  opts:[
+    {t:"Refund request", ok:true, why:"A refund is a thing. Refund request is a clear label."},
+    {t:"Money", ok:false, why:"Too small. The reader does not know what you want."},
+    {t:"I want my money back now", ok:false, why:"This is a sentence. It also sounds rude."},
+    {t:"Request to refund", ok:false, why:"Refund is a thing here, so use request for or refund request."}
+  ]},
+ {sit:"You want to ask about parking at the campus.",
+  opts:[
+    {t:"Student parking enquiry", ok:true, why:"The topic is clear. Then the word enquiry."},
+    {t:"Parking", ok:false, why:"Add the word enquiry so the reader knows you have a question."},
+    {t:"Where do I park", ok:false, why:"This is a sentence, not a label."},
+    {t:"Enquiry parking student", ok:false, why:"The word order is not correct English."}
+  ]}
+];
+
+var CHECK_ROWS=[
+ "I put a comma before but and so.",
+ "I put a comma when because, if or although is the first word.",
+ "I use no comma when because, if or although is in the middle.",
+ "I use enquire about + the topic.",
+ "I use apply for and ask for + the thing.",
+ "I use reply to and send to + the person or place.",
+ "I use the verb in the email: enquire, apply, book, complain.",
+ "I use the noun in the subject line: enquiry, application, booking, complaint.",
+ "I can write a subject line like Course enquiry.",
+ "I can write a subject line like Request for leave.",
+ "I know a subject line is a short label, not a sentence."
+];
+
+/* ============================================================
+   9. ENGINE
+   ============================================================ */
+var view=document.getElementById("view");
+var tipEl=document.getElementById("tip");
+var prevBtn=document.getElementById("prev");
+var nextBtn=document.getElementById("next");
+var modeName=document.getElementById("modename");
+var counterEl=document.getElementById("counter");
+
+var S={
+  mode:"home", points:0, done:{},
+  cc:{i:0,pick:{}},
+  cp:{i:0,pick:{}},
+  cs:{i:0,shown:{}},
+  cv:{i:0,pick:{}},
+  q3:{}, q3seq:null, q3opt:{},
+  q1:{}, q1seq:null,
+  q2:{}, q2seq:null, q2opt:{},
+  check:{rows:{},write:["",""]}
+};
+
+function addPoints(n){
+  S.points+=n;
+  counterEl.textContent=S.points+" pts";
+  counterEl.classList.remove("flash"); void counterEl.offsetWidth; counterEl.classList.add("flash");
+}
+function setBar(tip,showNav,prevOn,nextOn,nextLabel,prevLabel){
+  tipEl.innerHTML=tip||"";
+  if(showNav===false){prevBtn.style.display="none";nextBtn.style.display="none";return;}
+  prevBtn.style.display=""; nextBtn.style.display="";
+  prevBtn.disabled=!prevOn; nextBtn.disabled=!nextOn;
+  nextBtn.textContent=nextLabel||"Next";
+  prevBtn.textContent=prevLabel||"Back";
+}
+var ORDER=["home","words","rule","classcomma","practice1","preps","classprep",
+           "verbnoun","classvn","practice3","subject","classsubject","practice2","check"];
+function prevOf(id){var i=ORDER.indexOf(id);return i>0?ORDER[i-1]:null;}
+function nextOf(id){var i=ORDER.indexOf(id);return i<ORDER.length-1?ORDER[i+1]:null;}
+function stepNav(id){
+  var p=prevOf(id), n=nextOf(id);
+  window.NAV.prev=p?function(){go(p);}:null;
+  window.NAV.next=n?function(){go(n);}:null;
+}
+/* class modes: the bottom bar walks through the sentences */
+function itemNav(id,st,len){
+  var p=prevOf(id), n=nextOf(id);
+  window.NAV.prev=(st.i>0)?function(){st.i--;go(id);}:(p?function(){go(p);}:null);
+  window.NAV.next=(st.i<len-1)?function(){st.i++;go(id);}:(n?function(){go(n);}:null);
+}
+function go(id){
+  S.mode=id;
+  var m=document.getElementById("main");
+  if(m)m.scrollTop=0;
+  render();
+}
+window.NAV={prev:null,next:null};
+function render(){
+  var m=S.mode;
+  var meta=MODES.filter(function(x){return x.id===m;})[0];
+  modeName.textContent=meta?meta.ttl:"";
+  stepNav(m);
+  if(m==="home")return renderHome();
+  if(m==="words")return renderWords();
+  if(m==="rule")return renderRule();
+  if(m==="classcomma")return renderClassComma();
+  if(m==="practice1")return renderPractice1();
+  if(m==="preps")return renderPreps();
+  if(m==="classprep")return renderClassPrep();
+  if(m==="verbnoun")return renderVerbNoun();
+  if(m==="classvn")return renderClassVN();
+  if(m==="practice3")return renderPractice3();
+  if(m==="subject")return renderSubject();
+  if(m==="classsubject")return renderClassSubject();
+  if(m==="practice2")return renderPractice2();
+  if(m==="check")return renderCheck();
+}
+
+function confetti(){
+  var cv=document.getElementById("conf");
+  if(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+  var x=null;
+  try{ x=cv&&cv.getContext&&cv.getContext("2d"); }catch(e){ x=null; }
+  if(!x)return;
+  cv.style.display="block";
+  var w=cv.width=window.innerWidth,h=cv.height=window.innerHeight;
+  var cols=["#0f7d7d","#c97a1a","#0b2e4f","#2d7a4c","#f3c98a"],ps=[],i;
+  for(i=0;i<130;i++)ps.push({x:Math.random()*w,y:-20-Math.random()*h*.5,
+    r:5+Math.random()*8,c:cols[i%cols.length],v:2+Math.random()*4,a:Math.random()*6.3,s:(Math.random()-.5)*.25});
+  var frames=0;
+  (function loop(){
+    frames++; x.clearRect(0,0,w,h);
+    ps.forEach(function(p){
+      p.y+=p.v; p.x+=Math.sin(p.a)*1.6; p.a+=p.s;
+      x.fillStyle=p.c; x.fillRect(p.x,p.y,p.r,p.r*.6);
+    });
+    if(frames<190)requestAnimationFrame(loop);
+    else{x.clearRect(0,0,w,h);cv.style.display="none";}
+  })();
+}
+
+/* ============================================================
+   10. HOME
+   ============================================================ */
+function renderHome(){
+  var h='<div class="eyebrow">VU23521 &middot; EAL Level 2</div>'+
+    '<h1>Commas and clear subject lines</h1>'+
+    '<p class="sub">Learn when a joining word needs a comma. Learn the small words about, for and to. '+
+    'Then write a subject line that is short and clear.<br>'+
+    'Start at Step 1. Or tap any step. Nothing is saved when you close this page.</p>'+
+    legend({j:true,p:true,c:true})+
+    '<div class="mgrid">';
+  MODES.forEach(function(mo){
+    h+='<button class="mcard'+(S.done[mo.id]?' done':'')+'" data-go="'+mo.id+'" type="button">'+
+      '<div class="em">'+mo.emo+'</div>'+
+      '<span class="who '+mo.who+'">'+mo.whot+'</span>'+
+      '<div class="step">'+mo.step+(S.done[mo.id]?' &middot; done':'')+'</div>'+
+      '<div class="ttl">'+mo.ttl+'</div>'+
+      '<div class="desc">'+mo.desc+'</div>'+
+      '<div class="mins">'+mo.mins+'</div></button>';
+  });
+  h+='</div>';
+  view.innerHTML=h;
+  setBar("Tap a card to start.",false);
+}
+
+/* ============================================================
+   11. STEP 1: MEET THE JOINING WORDS
+   ============================================================ */
+function renderWords(){
+  S.done.words=true;
+  var h='<div class="eyebrow">Step 1</div><h1>Meet the joining words</h1>'+
+    '<p class="sub">A joining word makes two ideas into one sentence. '+
+    'Every joining word on this page is <span class="w-join">green</span>.</p>'+
+    legend({j:true,c:true});
+  h+='<div class="cues">';
+  CUES.forEach(function(c){
+    h+='<div class="cue"><div class="icn">'+c.icn+'</div>'+
+      '<div class="word">'+fill(c.word)+'</div>'+
+      '<div class="job">it shows '+c.job+'</div>'+
+      '<div class="say">'+fill(c.say)+'</div></div>';
+  });
+  h+='</div>';
+  h+='<div class="hr"></div>';
+  h+='<div class="two">'+
+     '<div class="card teal"><span class="tag a">Group A</span>'+
+     '<h3>'+fill("{j:but}")+' and '+fill("{j:so}")+'</h3>'+
+     '<p>These two words stay in the middle.</p>'+
+     '<p style="margin-bottom:0">They can never be the first word.</p></div>'+
+     '<div class="card amber"><span class="tag b">Group B</span>'+
+     '<h3>'+fill("{j:because}")+', '+fill("{j:if}")+', '+fill("{j:although}")+'</h3>'+
+     '<p>These three words can move.</p>'+
+     '<p style="margin-bottom:0">They can be first. They can also be in the middle.</p></div>'+
+     '</div>';
+  h+='<div class="card navy center"><p style="margin-bottom:0"><b>Ask the class:</b> '+
+     'Say a sentence with because. Now say the same sentence with because first.</p></div>';
+  view.innerHTML=h;
+  setBar("Read each word and its example. Then press Next.",true,true,true,"Next: the comma rules");
+}
+
+/* ============================================================
+   12. STEP 2: THE COMMA RULES
+   ============================================================ */
+function renderRule(){
+  S.done.rule=true;
+  var h='<div class="eyebrow">Step 2</div><h1>The comma rules</h1>'+
+    '<p class="sub">There are three rules. Learn one question and you can do all three.</p>'+
+    legend({j:true,c:true});
+
+  h+='<div class="card navy center">'+
+     '<h2 style="margin-bottom:.3em">One question</h2>'+
+     '<p style="font-size:1.25rem;margin-bottom:.2em"><b>Is the joining word the FIRST word?</b></p>'+
+     '<p style="font-size:1.1rem;margin-bottom:0">YES &rarr; use a comma. &nbsp; NO &rarr; use no comma.<br>'+
+     '<span class="note">'+fill("{j:But}")+' and '+fill("{j:so}")+' are special. They always take a comma.</span></p></div>';
+
+  h+='<div class="card teal"><span class="tag a">Rule 1</span>'+
+     '<h3>'+fill("{j:but}")+' and '+fill("{j:so}")+' always take a comma</h3>'+
+     '<ul class="steps">'+
+     '<li>Find but or so.</li>'+
+     '<li>Put a comma right before it.</li></ul>'+
+     '<div class="rulebox">'+
+     '<p class="ex">'+fill("I wanted to go{,} {j:but} it was raining.")+'</p>'+
+     '<p class="ex">'+fill("It was raining{,} {j:so} I stayed home.")+'</p>'+
+     '<p class="ex" style="margin-bottom:0">'+fill("The office was shut{,} {j:so} I sent an email.")+'</p></div></div>';
+
+  h+='<div class="card amber"><span class="tag b">Rule 2</span>'+
+     '<h3>Joining word FIRST: use a comma</h3>'+
+     '<ul class="steps">'+
+     '<li>The sentence starts with because, if or although.</li>'+
+     '<li>Find the end of that first part.</li>'+
+     '<li>Put a comma there. Then write the main idea.</li></ul>'+
+     '<div class="rulebox">'+
+     '<p class="ex">'+fill("{j:Because} it rained{,} we left early.")+'</p>'+
+     '<p class="ex">'+fill("{j:If} you are late{,} ring me.")+'</p>'+
+     '<p class="ex" style="margin-bottom:0">'+fill("{j:Although} he was busy{,} he helped me.")+'</p></div></div>';
+
+  h+='<div class="card amber"><span class="tag b">Rule 3</span>'+
+     '<h3>Joining word in the MIDDLE: no comma</h3>'+
+     '<ul class="steps">'+
+     '<li>The main idea comes first.</li>'+
+     '<li>Because, if or although sits in the middle.</li>'+
+     '<li>Write no comma.</li></ul>'+
+     '<div class="rulebox">'+
+     '<p class="ex">'+fill("We left early {j:because} it rained.")+'</p>'+
+     '<p class="ex">'+fill("Ring me {j:if} you are late.")+'</p>'+
+     '<p class="ex" style="margin-bottom:0">'+fill("He helped me {j:although} he was busy.")+'</p></div></div>';
+
+  h+='<div class="card red"><h3>&#10060; A common mistake</h3>'+
+     '<p><b>Wrong:</b> '+fill("We left early{,} {j:because} it rained.")+'</p>'+
+     '<p><b>Right:</b> '+fill("We left early {j:because} it rained.")+' <span class="note">(because is in the middle)</span></p>'+
+     '<p style="margin-bottom:0"><b>Right:</b> '+fill("{j:Because} it rained{,} we left early.")+' <span class="note">(because is first)</span></p></div>';
+
+  h+='<div class="card"><h3>The same idea, two ways</h3>'+
+     '<table><thead><tr><th>Joining word first (comma)</th><th>Joining word in the middle (no comma)</th></tr></thead><tbody>'+
+     '<tr><td>'+fill("{j:If} the shop is shut{,} come back at ten.")+'</td><td>'+fill("Come back at ten {j:if} the shop is shut.")+'</td></tr>'+
+     '<tr><td>'+fill("{j:Because} I was sick{,} I missed class.")+'</td><td>'+fill("I missed class {j:because} I was sick.")+'</td></tr>'+
+     '<tr><td>'+fill("{j:Although} it was dear{,} I bought it.")+'</td><td>'+fill("I bought it {j:although} it was dear.")+'</td></tr>'+
+     '</tbody></table></div>';
+
+  view.innerHTML=h;
+  setBar("Read the three rules. Then practise with the class.",true,true,true,"Next: class practice");
+}
+
+/* ============================================================
+   13. STEP 3: WHOLE-CLASS COMMA PRACTICE
+   ============================================================ */
+function renderClassComma(){
+  S.done.classcomma=true;
+  var st=S.cc, i=st.i, item=CLASS_COMMA[i], pick=st.pick.hasOwnProperty(i)?st.pick[i]:null;
+  var h='<div class="eyebrow">Step 3 &middot; whole class</div><h1>Comma or no comma?</h1>'+
+    '<p class="sub">Read the sentence together. The class says the answer. Then tap the button.</p>'+
+    legend({j:true,c:true});
+  h+='<p class="count">Sentence '+(i+1)+' of '+CLASS_COMMA.length+'</p>';
+  h+='<div class="stage"><p class="big">'+fill(item.q)+'</p></div>';
+  h+='<div class="row">'+
+     '<button class="btn big'+(pick?(item.a==="comma"?" ok":""):"")+'" data-act="ccPick" data-v="comma" type="button"'+(pick?" disabled":"")+'>Comma here</button>'+
+     '<button class="btn big'+(pick?(item.a==="no"?" ok":""):"")+'" data-act="ccPick" data-v="no" type="button"'+(pick?" disabled":"")+'>No comma</button>'+
+     '</div>';
+  if(pick){
+    h+='<div class="stage" style="margin-top:14px;border-color:'+(pick===item.a?"#2d7a4c":"#b3352c")+'">'+
+       '<p class="count" style="color:'+(pick===item.a?"#2d7a4c":"#b3352c")+'">'+
+       (pick===item.a?"Yes. That is right.":"Not this time. Look again.")+'</p>'+
+       '<p class="ansline">'+fill(item.full)+'</p></div>';
+    h+='<div class="why'+(pick===item.a?"":" bad")+'">'+item.why+'</div>';
+    h+='<div class="row" style="margin-top:14px">'+
+       '<button class="btn ghost right" data-act="ccAgain" type="button">Try this one again</button>';
+    if(i<CLASS_COMMA.length-1)h+='<button class="btn tealb right" data-act="ccNext" type="button">Next sentence &rarr;</button>';
+    else h+='<button class="btn tealb right" data-go="practice1" type="button">Go to Your turn &rarr;</button>';
+    h+='</div>';
+  }
+  view.innerHTML=h;
+  itemNav("classcomma",st,CLASS_COMMA.length);
+  setBar("Ask the class first. Then tap an answer.",true,true,true,
+    i<CLASS_COMMA.length-1?"Next sentence":"Next: your turn");
+}
+window.ACTIONS={};
+window.ACTIONS.ccPick=function(t){
+  var i=S.cc.i;
+  if(S.cc.pick.hasOwnProperty(i))return;
+  S.cc.pick[i]=t.getAttribute("data-v");
+  render();
+};
+window.ACTIONS.ccAgain=function(){ delete S.cc.pick[S.cc.i]; render(); };
+window.ACTIONS.ccNext=function(){ if(S.cc.i<CLASS_COMMA.length-1)S.cc.i++; go("classcomma"); };
+
+/* ============================================================
+   14. STEP 4: GRADED COMMA PRACTICE
+   ============================================================ */
+function renderPractice1(){
+  S.done.practice1=true;
+  if(!S.q1seq)S.q1seq=seqOf(QUIZ1.length);
+  var answered=Object.keys(S.q1).length;
+  var correct=Object.keys(S.q1).filter(function(k){return S.q1[k];}).length;
+  var h='<div class="eyebrow">Step 4 &middot; your turn</div><h1>Comma or no comma?</h1>'+
+    '<p class="sub">Look at the gap in each sentence. Does it need a comma? Tap your answer.</p>'+
+    legend({j:true,c:true});
+  S.q1seq.forEach(function(qi,n){
+    var item=QUIZ1[qi];
+    var state=S.q1.hasOwnProperty(qi)?(S.q1[qi]?"right":"wrong"):"";
+    h+='<div class="qcard'+(state?" "+state:"")+'">'+
+       '<p class="qsent"><span class="qnum">'+(n+1)+'.</span> '+fill(item.q)+'</p>'+
+       '<div class="row">'+
+       '<button class="btn'+(state&&item.a==="comma"?" ok":"")+'" data-act="q1" data-i="'+qi+'" data-v="comma" type="button"'+(state?" disabled":"")+'>Comma needed</button>'+
+       '<button class="btn'+(state&&item.a==="no"?" ok":"")+'" data-act="q1" data-i="'+qi+'" data-v="no" type="button"'+(state?" disabled":"")+'>No comma needed</button>'+
+       '</div>';
+    if(state){
+      h+='<div class="qfeed"><b>'+(state==="right"?"Correct. ":"Not quite. ")+'</b>'+item.why+
+         '<br>'+fill(item.full)+'</div>';
+    }
+    h+='</div>';
+  });
+  h+='<div class="card center"><p style="margin-bottom:0">Score: <span class="kv">'+correct+'</span> of <span class="kv">'+QUIZ1.length+'</span> correct '+
+     '(<span class="kv">'+answered+'</span> of '+QUIZ1.length+' answered)</p></div>';
+  view.innerHTML=h;
+  setBar("Answer every sentence. Then press Next.",true,true,true,"Next: about, for, to");
+}
+window.ACTIONS.q1=function(t){
+  var i=parseInt(t.getAttribute("data-i"),10);
+  if(S.q1.hasOwnProperty(i))return;
+  var ok=(t.getAttribute("data-v")===QUIZ1[i].a);
+  S.q1[i]=ok;
+  if(ok)addPoints(5);
+  render();
+};
+
+/* ============================================================
+   15. STEP 5: ABOUT, FOR AND TO
+   ============================================================ */
+function renderPreps(){
+  S.done.preps=true;
+  var h='<div class="eyebrow">Step 5</div><h1>About, for and to</h1>'+
+    '<p class="sub">These small words are prepositions. They come after the verb. '+
+    'Every preposition on this page is <span class="w-prep">orange</span>.</p>'+
+    legend({p:true});
+  h+='<div class="cues">';
+  PREPS.forEach(function(c){
+    h+='<div class="cue p"><div class="icn">'+c.icn+'</div>'+
+      '<div class="word">'+fill(c.word)+'</div>'+
+      '<div class="job">it points to '+c.job+'</div>'+
+      '<div class="say">'+fill(c.say)+'</div>'+
+      '<div class="note">'+c.more.map(function(m){return fill(m);}).join("<br>")+'</div></div>';
+  });
+  h+='</div>';
+  h+='<div class="hr"></div>';
+  h+='<div class="card navy"><h3>The verb tells you the word</h3>'+
+     '<table><thead><tr><th>Verb</th><th>Small word</th><th>Example</th></tr></thead><tbody>'+
+     '<tr><td>enquire</td><td>'+fill("{p:about}")+'</td><td>'+fill("I am writing to enquire {p:about} the course.")+'</td></tr>'+
+     '<tr><td>complain</td><td>'+fill("{p:about}")+'</td><td>'+fill("I want to complain {p:about} the noise.")+'</td></tr>'+
+     '<tr><td>apply</td><td>'+fill("{p:for}")+'</td><td>'+fill("I would like to apply {p:for} the job.")+'</td></tr>'+
+     '<tr><td>ask</td><td>'+fill("{p:for}")+'</td><td>'+fill("I am writing to ask {p:for} a receipt.")+'</td></tr>'+
+     '<tr><td>pay</td><td>'+fill("{p:for}")+'</td><td>'+fill("I paid {p:for} the ticket online.")+'</td></tr>'+
+     '<tr><td>reply</td><td>'+fill("{p:to}")+'</td><td>'+fill("Please reply {p:to} this email.")+'</td></tr>'+
+     '<tr><td>speak</td><td>'+fill("{p:to}")+'</td><td>'+fill("I want to speak {p:to} the manager.")+'</td></tr>'+
+     '<tr><td>send</td><td>'+fill("{p:to}")+'</td><td>'+fill("Please send the form {p:to} the office.")+'</td></tr>'+
+     '</tbody></table></div>';
+
+  h+='<div class="card red"><h3>&#10060; Two verbs take NO small word</h3>'+
+     '<p><b>Wrong:</b> I would like to request '+fill("{p:for}")+' an extension.</p>'+
+     '<p><b>Right:</b> I would like to request an extension.</p>'+
+     '<p><b>Wrong:</b> I need to book '+fill("{p:for}")+' an appointment.</p>'+
+     '<p style="margin-bottom:0"><b>Right:</b> I need to book an appointment.</p></div>';
+
+  h+='<div class="card teal"><h3>Two jobs for the word to</h3>'+
+     '<p>'+fill("Send it {p:to} the office.")+' <span class="note">(to + a place or a person)</span></p>'+
+     '<p style="margin-bottom:0">'+fill("I am writing {p:to} ask for help.")+' <span class="note">(to + a verb shows why)</span></p></div>';
+
+  view.innerHTML=h;
+  setBar("Read the table. Then practise with the class.",true,true,true,"Next: class practice");
+}
+
+/* ============================================================
+   16. STEP 6: WHOLE-CLASS PREPOSITION PRACTICE
+   ============================================================ */
+var PREP_OPTS=[{v:"about",t:"about"},{v:"for",t:"for"},{v:"to",t:"to"},{v:"none",t:"no word"}];
+function renderClassPrep(){
+  S.done.classprep=true;
+  var st=S.cp, i=st.i, item=CLASS_PREP[i], pick=st.pick.hasOwnProperty(i)?st.pick[i]:null;
+  var h='<div class="eyebrow">Step 6 &middot; whole class</div><h1>About, for or to?</h1>'+
+    '<p class="sub">Read the sentence together. The class calls out the small word. Then tap it.</p>'+
+    legend({p:true});
+  h+='<p class="count">Sentence '+(i+1)+' of '+CLASS_PREP.length+'</p>';
+  h+='<div class="stage"><p class="big">'+fill(item.q)+'</p></div>';
+  h+='<div class="row">';
+  PREP_OPTS.forEach(function(o){
+    var cls="";
+    if(pick){ if(o.v===item.a)cls=" ok"; else if(o.v===pick)cls=" no"; }
+    h+='<button class="btn big'+cls+'" data-act="cpPick" data-v="'+o.v+'" type="button"'+(pick?" disabled":"")+'>'+o.t+'</button>';
+  });
+  h+='</div>';
+  if(pick){
+    var full=item.a==="none"
+      ? item.q.replace("{_} ","")
+      : item.q.replace("{_}","{p:"+item.a+"}");
+    h+='<div class="stage" style="margin-top:14px;border-color:'+(pick===item.a?"#2d7a4c":"#b3352c")+'">'+
+       '<p class="count" style="color:'+(pick===item.a?"#2d7a4c":"#b3352c")+'">'+
+       (pick===item.a?"Yes. That is right.":"Not this time. Look again.")+'</p>'+
+       '<p class="ansline">'+fill(full)+'</p></div>';
+    h+='<div class="why'+(pick===item.a?"":" bad")+'">'+item.why+'</div>';
+    h+='<div class="row" style="margin-top:14px">'+
+       '<button class="btn ghost right" data-act="cpAgain" type="button">Try this one again</button>';
+    if(i<CLASS_PREP.length-1)h+='<button class="btn tealb right" data-act="cpNext" type="button">Next sentence &rarr;</button>';
+    else h+='<button class="btn tealb right" data-go="verbnoun" type="button">Go to verb or noun &rarr;</button>';
+    h+='</div>';
+  }
+  view.innerHTML=h;
+  itemNav("classprep",st,CLASS_PREP.length);
+  setBar("Ask the class first. Then tap the small word.",true,true,true,
+    i<CLASS_PREP.length-1?"Next sentence":"Next: verb or noun");
+}
+window.ACTIONS.cpPick=function(t){
+  var i=S.cp.i;
+  if(S.cp.pick.hasOwnProperty(i))return;
+  S.cp.pick[i]=t.getAttribute("data-v");
+  render();
+};
+window.ACTIONS.cpAgain=function(){ delete S.cp.pick[S.cp.i]; render(); };
+window.ACTIONS.cpNext=function(){ if(S.cp.i<CLASS_PREP.length-1)S.cp.i++; go("classprep"); };
+
+/* ============================================================
+   16b. STEP 7: VERB OR NOUN
+   ============================================================ */
+function renderVerbNoun(){
+  S.done.verbnoun=true;
+  var h='<div class="eyebrow">Step 7</div><h1>Verb or noun?</h1>'+
+    '<p class="sub">One idea has two forms. The email needs the verb. '+
+    'The subject line needs the noun.</p>'+
+    legend({v:true,n:true,p:true});
+
+  h+='<div class="card navy"><h3>The two sides</h3>'+
+     '<div class="board">'+
+     '<div class="side v"><div class="hd">'+fill("{v:enquire}")+' &nbsp; '+fill("{v:request}")+
+     '<span class="kind">verb &middot; use it in the email</span></div><div class="bd">'+
+     '<p>'+fill("{v:enquire} {p:about} + a noun")+'</p>'+
+     '<p>'+fill("{v:request} + a noun")+' <span class="note">(no small word)</span></p>'+
+     '</div></div>'+
+     '<div class="mid">&rarr;</div>'+
+     '<div class="side n"><div class="hd">'+fill("{n:enquiry}")+' &nbsp; '+fill("{n:request}")+
+     '<span class="kind">noun &middot; use it in the subject line</span></div><div class="bd">'+
+     '<p>'+fill("topic + {n:enquiry}")+'</p>'+
+     '<p>'+fill("{n:request} {p:for} + a noun")+'<br>'+fill("{n:request} {p:to} + a verb")+'</p>'+
+     '</div></div>'+
+     '</div>'+
+     '<p class="note" style="margin:12px 0 0">The small words '+fill("{p:for}")+' and '+fill("{p:to}")+
+     ' belong to the noun. The verb '+fill("{v:request}")+' takes no small word.</p></div>';
+
+  h+='<div class="card"><h3>The two forms of eight words</h3>'+
+     '<table><thead><tr><th>Verb</th><th>Noun</th><th>In the email</th><th>In the subject line</th></tr></thead><tbody>';
+  VN_TABLE.forEach(function(r){
+    h+='<tr><td>'+fill("{v:"+r.v+"}")+'</td><td>'+fill("{n:"+r.n+"}")+'</td>'+
+       '<td>'+fill(r.mail)+'</td><td><b>'+fill(r.subj)+'</b></td></tr>';
+  });
+  h+='</tbody></table>'+
+     '<p class="note" style="margin:10px 0 0">'+fill("{v:Request}")+' and '+fill("{n:request}")+
+     ' are the same word. The other seven change.</p></div>';
+
+  h+='<div class="card teal"><h3>After the word about, use verb + ing</h3>'+
+     '<p>'+fill("I am writing to {v:enquire} {p:about} the room.")+' <span class="note">(about + a noun)</span></p>'+
+     '<p style="margin-bottom:0">'+fill("I am writing to {v:enquire} {p:about} {v:booking} a room.")+
+     ' <span class="note">(about + verb + ing)</span></p></div>';
+
+  h+='<div class="card red"><h3>&#10060; Three common mistakes</h3>'+
+     '<p><b>Wrong:</b> I am writing to '+fill("{n:enquiry}")+' about the course.<br>'+
+     '<b>Right:</b> I am writing to '+fill("{v:enquire}")+' about the course.</p>'+
+     '<p><b>Wrong:</b> Subject line: Course '+fill("{v:enquire}")+'<br>'+
+     '<b>Right:</b> Subject line: Course '+fill("{n:enquiry}")+'</p>'+
+     '<p style="margin-bottom:0"><b>Wrong:</b> I would like to '+fill("{v:request}")+' '+fill("{p:for}")+' an extension.<br>'+
+     '<b>Right:</b> I would like to '+fill("{v:request}")+' an extension.</p></div>';
+
+  h+='<div class="card navy center"><p style="margin-bottom:0"><b>Ask the class:</b> '+
+     'Say the verb. Now say the noun. Now say a subject line with the noun.</p></div>';
+
+  view.innerHTML=h;
+  setBar("Read the two sides and the table. Then practise with the class.",true,true,true,"Next: class practice");
+}
+
+/* ============================================================
+   16c. STEP 8: WHOLE-CLASS VERB OR NOUN
+   ============================================================ */
+function renderClassVN(){
+  S.done.classvn=true;
+  var st=S.cv, i=st.i, item=CLASS_VN[i], pick=st.pick.hasOwnProperty(i)?st.pick[i]:null;
+  var h='<div class="eyebrow">Step 8 &middot; whole class</div><h1>Verb or noun?</h1>'+
+    '<p class="sub">Read the line together. The class says the missing word. Then tap it.</p>'+
+    legend({v:true,n:true,p:true});
+  h+='<p class="count">Line '+(i+1)+' of '+CLASS_VN.length+'</p>';
+  h+='<div class="stage"><p class="note" style="margin-bottom:10px">'+item.ctx+'</p>'+
+     '<p class="big">'+fill(item.q)+'</p></div>';
+  h+='<div class="row">'+
+     '<button class="btn big'+(pick?(item.a==="verb"?" ok":(pick==="verb"?" no":"")):"")+'" '+
+     'data-act="cvPick" data-v="verb" type="button"'+(pick?" disabled":"")+'>'+fill("{v:"+item.v+"}")+'</button>'+
+     '<button class="btn big'+(pick?(item.a==="noun"?" ok":(pick==="noun"?" no":"")):"")+'" '+
+     'data-act="cvPick" data-v="noun" type="button"'+(pick?" disabled":"")+'>'+fill("{n:"+item.n+"}")+'</button>'+
+     '</div>';
+  if(pick){
+    var word=item.a==="verb"?"{v:"+item.v+"}":"{n:"+item.n+"}";
+    var full=item.q.replace("{_}",word);
+    h+='<div class="stage" style="margin-top:14px;border-color:'+(pick===item.a?"#2d7a4c":"#b3352c")+'">'+
+       '<p class="count" style="color:'+(pick===item.a?"#2d7a4c":"#b3352c")+'">'+
+       (pick===item.a?"Yes. That is right.":"Not this time. Look again.")+'</p>'+
+       '<p class="ansline">'+fill(full)+'</p></div>';
+    h+='<div class="why'+(pick===item.a?"":" bad")+'">'+item.why+'</div>';
+    h+='<div class="row" style="margin-top:14px">'+
+       '<button class="btn ghost right" data-act="cvAgain" type="button">Try this one again</button>';
+    if(i<CLASS_VN.length-1)h+='<button class="btn tealb right" data-act="cvNext" type="button">Next line &rarr;</button>';
+    else h+='<button class="btn tealb right" data-go="practice3" type="button">Go to Your turn &rarr;</button>';
+    h+='</div>';
+  }
+  view.innerHTML=h;
+  itemNav("classvn",st,CLASS_VN.length);
+  setBar("Ask the class first. Then tap the word.",true,true,true,
+    i<CLASS_VN.length-1?"Next line":"Next: your turn");
+}
+window.ACTIONS.cvPick=function(t){
+  var i=S.cv.i;
+  if(S.cv.pick.hasOwnProperty(i))return;
+  S.cv.pick[i]=t.getAttribute("data-v");
+  render();
+};
+window.ACTIONS.cvAgain=function(){ delete S.cv.pick[S.cv.i]; render(); };
+window.ACTIONS.cvNext=function(){ if(S.cv.i<CLASS_VN.length-1)S.cv.i++; go("classvn"); };
+
+/* ============================================================
+   16d. STEP 9: GRADED VERB AND NOUN PRACTICE
+   ============================================================ */
+function renderPractice3(){
+  S.done.practice3=true;
+  if(!S.q3seq)S.q3seq=seqOf(QUIZ3.length);
+  var answered=Object.keys(S.q3).length;
+  var correct=Object.keys(S.q3).filter(function(k){return QUIZ3[k].opts[S.q3[k]].ok;}).length;
+  var h='<div class="eyebrow">Step 9 &middot; your turn</div><h1>Pick the correct line</h1>'+
+    '<p class="sub">Only one line is correct English. Read all three. Then tap one.</p>'+
+    legend({v:true,n:true,p:true});
+  S.q3seq.forEach(function(qi,n){
+    var item=QUIZ3[qi];
+    if(!S.q3opt[qi])S.q3opt[qi]=seqOf(item.opts.length);
+    var order=S.q3opt[qi];
+    var chosen=S.q3.hasOwnProperty(qi)?S.q3[qi]:null;
+    h+='<div class="card"><h3><span class="qnum">'+(n+1)+'.</span> '+item.sit+'</h3><div class="opts">';
+    order.forEach(function(oj){
+      var o=item.opts[oj], cls="";
+      if(chosen!==null){
+        if(o.ok)cls=" ok";
+        else if(oj===chosen)cls=" no";
+      }
+      h+='<button class="btn'+cls+'" data-act="q3" data-i="'+qi+'" data-j="'+oj+'" type="button"'+(chosen!==null?" disabled":"")+'>'+o.t+'</button>';
+    });
+    h+='</div>';
+    if(chosen!==null){
+      h+='<div class="qfeed"><b>'+(item.opts[chosen].ok?"Correct. ":"Not this one. ")+'</b>'+
+         fill(item.opts[chosen].why)+'</div>';
+    }
+    h+='</div>';
+  });
+  h+='<div class="card center"><p style="margin-bottom:0">Score: <span class="kv">'+correct+'</span> of <span class="kv">'+QUIZ3.length+'</span> correct '+
+     '(<span class="kv">'+answered+'</span> of '+QUIZ3.length+' answered)</p></div>';
+  view.innerHTML=h;
+  setBar("Answer every line. Then press Next.",true,true,true,"Next: subject lines");
+}
+window.ACTIONS.q3=function(t){
+  var i=parseInt(t.getAttribute("data-i"),10);
+  if(S.q3.hasOwnProperty(i))return;
+  var j=parseInt(t.getAttribute("data-j"),10);
+  S.q3[i]=j;
+  if(QUIZ3[i].opts[j].ok)addPoints(5);
+  render();
+};
+
+/* ============================================================
+   17. STEP 10: CLEAR SUBJECT LINES
+   ============================================================ */
+function renderSubject(){
+  S.done.subject=true;
+  var h='<div class="eyebrow">Step 10</div><h1>Clear subject lines</h1>'+
+    '<p class="sub">The subject line is the top line of an email. It is a short label. '+
+    'It tells the reader what your email is about.</p>'+
+    legend({p:true});
+
+  h+='<div class="card navy"><h3>Three patterns</h3>'+
+     '<table><thead><tr><th>Pattern</th><th>Use it when</th><th>Example</th></tr></thead><tbody>'+
+     '<tr><td><b>topic + enquiry</b></td><td>you want to ask a question</td><td>Course enquiry</td></tr>'+
+     '<tr><td><b>Request '+fill("{p:for}")+' + a thing</b></td><td>you want a thing</td><td>Request for extension</td></tr>'+
+     '<tr><td><b>Request '+fill("{p:to}")+' + a verb</b></td><td>you want an action</td><td>Request to change shift</td></tr>'+
+     '</tbody></table></div>';
+
+  h+='<div class="card navy center" style="margin-bottom:12px">'+
+     '<p style="margin-bottom:0"><b>Two different jobs.</b> '+
+     'The email is a full sentence. The subject line is a short label.</p></div>';
+
+  h+='<div class="two">'+
+
+     /* ---- column A: enquire about ---- */
+     '<div class="rc a"><h3>A. You want to ask a question</h3>'+
+     '<div class="split mail"><div class="hd">1. In the email'+
+     '<span class="kind">write a full sentence</span></div><div class="bd">'+
+     '<ul><li>'+fill("I am writing to enquire {p:about} the job vacancy.")+'</li>'+
+     '<li>'+fill("I am writing to enquire {p:about} the class times.")+'</li></ul>'+
+     '</div></div>'+
+     '<div class="thenrow"><span class="ar">&darr;</span> then write the top line</div>'+
+     '<div class="split subj"><div class="hd">2. In the subject line'+
+     '<span class="kind">write a short label: topic + enquiry</span></div><div class="bd">'+
+     '<ul><li>Job vacancy enquiry</li><li>Class times enquiry</li>'+
+     '<li>Course enquiry</li><li>Payment enquiry</li></ul>'+
+     '</div></div></div>'+
+
+     /* ---- column B: request ---- */
+     '<div class="rc b"><h3>B. You want a thing or an action</h3>'+
+     '<div class="split mail"><div class="hd">1. In the email'+
+     '<span class="kind">write a full sentence</span></div><div class="bd">'+
+     '<ul><li>I would like to request an extension.</li>'+
+     '<li>'+fill("I am writing to request {p:to} change my shift.")+'</li></ul>'+
+     '</div></div>'+
+     '<div class="thenrow"><span class="ar">&darr;</span> then write the top line</div>'+
+     '<div class="split subj"><div class="hd">2. In the subject line'+
+     '<span class="kind">write a short label: Request for + a thing</span></div><div class="bd">'+
+     '<ul><li>Request for refund</li><li>Request for leave</li>'+
+     '<li>Request for extension</li><li>Refund request</li></ul>'+
+     '</div></div></div>'+
+
+     '</div>';
+
+  h+='<div class="card red"><h3>&#10060; A common mistake</h3>'+
+     '<p><b>Wrong:</b> I want to request '+fill("{p:for}")+' a refund.</p>'+
+     '<p><b>Right:</b> I want to request a refund.</p>'+
+     '<p style="margin-bottom:0"><span class="note">In a subject line, Request for refund is fine. '+
+     'It is a label, not a sentence.</span></p></div>';
+
+  h+='<div class="card amber"><h3>Six rules for a clear subject line</h3><ul class="steps" style="margin-bottom:0">'+
+     '<li>Keep it short. Use 3 to 6 words.</li>'+
+     '<li>Say the topic first.</li>'+
+     '<li>Use a capital letter for the first word.</li>'+
+     '<li>Do not put a full stop at the end.</li>'+
+     '<li>Write a label, not a sentence.</li>'+
+     '<li>Be clear. The reader must know the topic.</li></ul></div>';
+
+  h+='<div class="card"><h3>Examples</h3><table><thead><tr><th>You want to...</th><th>Good subject line</th></tr></thead><tbody>';
+  SUBJECT_ROWS.forEach(function(r){h+='<tr><td>'+r[0]+'</td><td><b>'+r[1]+'</b></td></tr>';});
+  h+='</tbody></table></div>';
+
+  view.innerHTML=h;
+  setBar("Read the three patterns. Then practise with the class.",true,true,true,"Next: class practice");
+}
+
+/* ============================================================
+   18. STEP 11: WHOLE-CLASS SUBJECT LINE PRACTICE
+   ============================================================ */
+function renderClassSubject(){
+  S.done.classsubject=true;
+  var st=S.cs, i=st.i, item=CLASS_SUBJECT[i], shown=!!st.shown[i];
+  var h='<div class="eyebrow">Step 11 &middot; whole class</div><h1>Say the subject line</h1>'+
+    '<p class="sub">Read the situation together. The class says a good subject line. '+
+    'Then tap the button and compare.</p>'+
+    legend({p:true});
+  h+='<p class="count">Situation '+(i+1)+' of '+CLASS_SUBJECT.length+'</p>';
+  h+='<div class="stage"><p class="big">'+item.sit+'</p></div>';
+  h+='<div class="card amber"><h3>Use one pattern</h3>'+
+     '<p style="margin-bottom:0">topic + enquiry &nbsp;&middot;&nbsp; Request '+fill("{p:for}")+' + a thing '+
+     '&nbsp;&middot;&nbsp; Request '+fill("{p:to}")+' + a verb</p></div>';
+  if(!shown){
+    h+='<div class="row"><button class="btn tealb big" data-act="csShow" type="button">Show a good answer</button></div>';
+  }else{
+    h+='<div class="model">';
+    item.models.forEach(function(m){ h+='<p class="m">&#10003; '+m+'</p>'; });
+    h+='<p style="margin-bottom:0">'+item.why+'</p></div>';
+    h+='<div class="row" style="margin-top:14px">'+
+       '<button class="btn ghost right" data-act="csHide" type="button">Hide the answer</button>';
+    if(i<CLASS_SUBJECT.length-1)h+='<button class="btn tealb right" data-act="csNext" type="button">Next situation &rarr;</button>';
+    else h+='<button class="btn tealb right" data-go="practice2" type="button">Go to Your turn &rarr;</button>';
+    h+='</div>';
+  }
+  view.innerHTML=h;
+  itemNav("classsubject",st,CLASS_SUBJECT.length);
+  setBar("Ask two or three students first. Then show the answer.",true,true,true,
+    i<CLASS_SUBJECT.length-1?"Next situation":"Next: your turn");
+}
+window.ACTIONS.csShow=function(){ S.cs.shown[S.cs.i]=true; render(); };
+window.ACTIONS.csHide=function(){ delete S.cs.shown[S.cs.i]; render(); };
+window.ACTIONS.csNext=function(){ if(S.cs.i<CLASS_SUBJECT.length-1)S.cs.i++; go("classsubject"); };
+
+/* ============================================================
+   19. STEP 12: GRADED SUBJECT LINE PRACTICE
+   ============================================================ */
+function renderPractice2(){
+  S.done.practice2=true;
+  if(!S.q2seq)S.q2seq=seqOf(QUIZ2.length);
+  var answered=Object.keys(S.q2).length;
+  var correct=Object.keys(S.q2).filter(function(k){return QUIZ2[k].opts[S.q2[k]].ok;}).length;
+  var h='<div class="eyebrow">Step 12 &middot; your turn</div><h1>Choose the subject line</h1>'+
+    '<p class="sub">Read the situation. Tap the clearest subject line.</p>';
+  S.q2seq.forEach(function(qi,n){
+    var item=QUIZ2[qi];
+    if(!S.q2opt[qi])S.q2opt[qi]=seqOf(item.opts.length);
+    var order=S.q2opt[qi];
+    var chosen=S.q2.hasOwnProperty(qi)?S.q2[qi]:null;
+    h+='<div class="card"><h3><span class="qnum">'+(n+1)+'.</span> '+item.sit+'</h3><div class="opts">';
+    order.forEach(function(oj){
+      var o=item.opts[oj], cls="";
+      if(chosen!==null){
+        if(o.ok)cls=" ok";
+        else if(oj===chosen)cls=" no";
+      }
+      h+='<button class="btn'+cls+'" data-act="q2" data-i="'+qi+'" data-j="'+oj+'" type="button"'+(chosen!==null?" disabled":"")+'>'+o.t+'</button>';
+    });
+    h+='</div>';
+    if(chosen!==null){
+      h+='<div class="qfeed"><b>'+(item.opts[chosen].ok?"Correct. ":"Not the best one. ")+'</b>'+item.opts[chosen].why+'</div>';
+    }
+    h+='</div>';
+  });
+  h+='<div class="card center"><p style="margin-bottom:0">Score: <span class="kv">'+correct+'</span> of <span class="kv">'+QUIZ2.length+'</span> correct '+
+     '(<span class="kv">'+answered+'</span> of '+QUIZ2.length+' answered)</p></div>';
+  view.innerHTML=h;
+  setBar("Answer every situation. Then press Next.",true,true,true,"Next: final check");
+}
+window.ACTIONS.q2=function(t){
+  var i=parseInt(t.getAttribute("data-i"),10);
+  if(S.q2.hasOwnProperty(i))return;
+  var j=parseInt(t.getAttribute("data-j"),10);
+  S.q2[i]=j;
+  if(QUIZ2[i].opts[j].ok)addPoints(5);
+  render();
+};
+
+/* ============================================================
+   20. STEP 13: FINAL CHECK
+   ============================================================ */
+function renderCheck(){
+  var C=S.check;
+  var h='<div class="eyebrow">Step 13 &middot; your turn</div><h1>How did I go?</h1>'+
+    '<p class="sub">Tick one box on every line. This shows you what to practise next.</p>';
+  h+='<div class="card"><table><thead><tr><th>I can...</th>'+
+     '<th style="width:70px">Yes</th><th style="width:80px">Nearly</th><th style="width:80px">Not yet</th>'+
+     '</tr></thead><tbody>';
+  CHECK_ROWS.forEach(function(r,i){
+    var v=C.rows[i]||"";
+    h+='<tr><td>'+r+'</td>'+
+      '<td><button class="tick" data-act="cTick" data-r="'+i+'" data-v="y" aria-pressed="'+(v==="y")+'" type="button">&#10003;</button></td>'+
+      '<td><button class="tick mid" data-act="cTick" data-r="'+i+'" data-v="m" aria-pressed="'+(v==="m")+'" type="button">~</button></td>'+
+      '<td><button class="tick no" data-act="cTick" data-r="'+i+'" data-v="n" aria-pressed="'+(v==="n")+'" type="button">&#10005;</button></td></tr>';
+  });
+  h+='</tbody></table></div>';
+
+  h+='<div class="card amber"><h3>Write your own</h3>'+
+     '<p><b>1.</b> Write one sentence. Start with although. Use a comma.<br>'+
+     '<input type="text" id="w0" value="'+(C.write[0]||"").replace(/"/g,"&quot;")+'"></p>'+
+     '<p style="margin-bottom:0"><b>2.</b> Write one subject line for a real email you need to send.<br>'+
+     '<input type="text" id="w1" value="'+(C.write[1]||"").replace(/"/g,"&quot;")+'"></p></div>';
+
+  var yes=Object.keys(C.rows).filter(function(k){return C.rows[k]==="y";}).length;
+  h+='<div class="card teal center"><h3>Today</h3>'+
+     '<p style="font-size:1.3rem;margin-bottom:4px"><span class="kv">'+S.points+'</span> points &middot; '+
+     '<span class="kv">'+yes+'</span> of '+CHECK_ROWS.length+' skills ticked yes</p>'+
+     '<p class="note" style="margin-bottom:0">Nothing is saved. Copy your two lines onto paper before you go.</p></div>';
+
+  h+='<div class="row" style="margin-top:16px">'+
+     '<button class="btn tealb right" data-act="cCheer" type="button">&#127881; Finish</button>'+
+     '<button class="btn ghost right" data-go="home" type="button">Back to the menu</button></div>';
+
+  view.innerHTML=h;
+  [0,1].forEach(function(i){
+    var el=document.getElementById("w"+i);
+    if(el)el.addEventListener("input",function(){C.write[i]=el.value;});
+  });
+  S.done.check=true;
+  setBar("This is the last screen. Tick the table and write your two lines.",false);
+}
+window.ACTIONS.cTick=function(t){
+  var r=t.getAttribute("data-r"),v=t.getAttribute("data-v");
+  S.check.rows[r]=(S.check.rows[r]===v)?"":v;
+  render();
+};
+window.ACTIONS.cCheer=function(){confetti();};
+
+/* ============================================================
+   21. WIRING
+   ============================================================ */
+document.getElementById("menubtn").addEventListener("click",function(){go("home");});
+document.getElementById("bigbtn").addEventListener("click",function(){
+  var big=document.documentElement.classList.toggle("big");
+  this.textContent=big?"Normal text":"Bigger text";
+});
+document.getElementById("fsbtn").addEventListener("click",function(){
+  try{
+    if(!document.fullscreenElement){
+      if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen();
+    }else if(document.exitFullscreen){document.exitFullscreen();}
+  }catch(e){}
+});
+
+document.addEventListener("click",function(e){
+  var t=e.target&&e.target.closest?e.target.closest("[data-go],[data-act]"):null;
+  if(!t)return;
+  if(t.hasAttribute("data-go")){go(t.getAttribute("data-go"));return;}
+  var act=t.getAttribute("data-act");
+  if(act&&window.ACTIONS&&typeof window.ACTIONS[act]==="function"){window.ACTIONS[act](t,e);}
+});
+
+document.addEventListener("keydown",function(e){
+  if(e.key==="Escape"){go("home");return;}
+  var tag=(e.target&&e.target.tagName||"").toLowerCase();
+  if(tag==="input"||tag==="select"||tag==="textarea")return;
+  if(e.key==="ArrowRight"&&!nextBtn.disabled&&nextBtn.style.display!=="none"){nextBtn.click();}
+  if(e.key==="ArrowLeft"&&!prevBtn.disabled&&prevBtn.style.display!=="none"){prevBtn.click();}
+});
+prevBtn.addEventListener("click",function(){if(window.NAV&&window.NAV.prev)window.NAV.prev();});
+nextBtn.addEventListener("click",function(){if(window.NAV&&window.NAV.next)window.NAV.next();});
+
+counterEl.textContent="0 pts";
+go("home");
+</script>
+</body>
+</html>
